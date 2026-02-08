@@ -105,7 +105,7 @@ function VecJac(f, u::AbstractArray, p = nothing, t = nothing; fu = nothing,
     # NOTE: We pass `p`, `t` to Function Operator but we always use the cached version from
     #       JacFunctionWrapper
     return FunctionOperator(op, fu, u; p, t, isinplace = Val(true), outofplace = Val(true),
-        islinear = true, accepted_kwargs = (:VJP_input,), kwargs...)
+        islinear = true, kwargs...)
 end
 
 function _vecjac(f::F, fu, u, autodiff::AutoFiniteDiff) where {F}

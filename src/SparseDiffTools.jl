@@ -56,7 +56,7 @@ include("highlevel/reverse_mode.jl")
 include("highlevel/forward_or_reverse_mode.jl")
 include("highlevel/finite_diff.jl")
 
-Base.@pure __parameterless_type(T) = Base.typename(T).wrapper
+Base.@assume_effects :foldable __parameterless_type(T) = Base.typename(T).wrapper
 parameterless_type(x) = parameterless_type(typeof(x))
 parameterless_type(x::Type) = __parameterless_type(x)
 
